@@ -18,28 +18,33 @@ html{
 }
 
 body{
+    font-family:Arial, sans-serif;
     background:#08050d;
-    color:#fff;
-    font-family:Arial,sans-serif;
+    color:white;
+    overflow-x:hidden;
 }
 
 /* NAVBAR */
 
-.navbar{
+nav{
     position:sticky;
     top:0;
-    z-index:100;
+    z-index:1000;
+
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px 7%;
-    background:rgba(8,5,13,.92);
+
+    padding:18px 7%;
+
+    background:rgba(8,5,13,0.92);
     backdrop-filter:blur(15px);
-    border-bottom:1px solid #ffffff18;
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
 }
 
 .logo{
-    font-size:25px;
+    font-size:27px;
     font-weight:bold;
 }
 
@@ -47,30 +52,43 @@ body{
     color:#ff4f81;
 }
 
-.navbar a{
+nav a{
     color:#aaa;
     text-decoration:none;
-    margin-left:22px;
+    margin-left:25px;
+    font-size:16px;
+}
+
+nav a:hover{
+    color:#ff4f81;
 }
 
 /* HERO */
 
 .hero{
-    min-height:78vh;
+    min-height:90vh;
+
     display:flex;
-    align-items:center;
     justify-content:center;
+    align-items:center;
+
     text-align:center;
-    padding:70px 20px;
+
+    padding:80px 20px;
 
     background:
-    radial-gradient(circle at 50% 20%,#ff2f6840,transparent 42%),
-    radial-gradient(circle at 15% 80%,#7c3aed25,transparent 30%);
+    radial-gradient(circle at 50% 20%,rgba(255,50,110,0.35),transparent 35%),
+    radial-gradient(circle at 20% 80%,rgba(120,50,255,0.18),transparent 30%);
+}
+
+.hero-content{
+    max-width:850px;
 }
 
 .hero h1{
-    font-size:clamp(48px,9vw,88px);
-    line-height:1.05;
+    font-size:clamp(48px,9vw,90px);
+    line-height:1.02;
+    margin-bottom:25px;
 }
 
 .hero h1 span{
@@ -78,211 +96,274 @@ body{
 }
 
 .hero p{
-    max-width:650px;
-    margin:25px auto;
     color:#aaa;
-    font-size:18px;
+    font-size:20px;
     line-height:1.7;
+    max-width:700px;
+    margin:auto;
 }
 
-.hero-button{
+.hero-btn{
     display:inline-block;
-    margin-top:15px;
+
+    margin-top:35px;
+
     padding:16px 30px;
+
     background:#ff4f81;
     color:white;
+
+    border-radius:35px;
+
     text-decoration:none;
-    border-radius:30px;
+
+    font-size:18px;
     font-weight:bold;
-    box-shadow:0 10px 35px #ff4f8150;
+
+    box-shadow:0 10px 40px rgba(255,79,129,0.35);
+
+    transition:0.25s;
 }
 
-/* TEMPLATE SECTION */
+.hero-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* TEMPLATES */
 
 .templates{
-    padding:80px 6%;
+    padding:90px 7%;
 }
 
 .heading{
     text-align:center;
-    margin-bottom:50px;
+    margin-bottom:55px;
 }
 
 .heading h2{
-    font-size:40px;
+    font-size:45px;
+    margin-bottom:15px;
 }
 
 .heading p{
     color:#888;
-    margin-top:10px;
+    font-size:18px;
 }
 
-/* CARDS */
+/* GRID */
 
-.cards{
+.grid{
     max-width:1200px;
     margin:auto;
 
     display:grid;
+
     grid-template-columns:
-    repeat(auto-fit,minmax(260px,1fr));
+    repeat(auto-fit,minmax(270px,1fr));
 
     gap:25px;
 }
 
+/* CARD */
+
 .card{
-    background:#151019;
-    border:1px solid #ffffff15;
-    border-radius:22px;
+    background:#141019;
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
     overflow:hidden;
-    transition:.3s;
+
+    transition:0.3s;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
 }
 
 .card:hover{
     transform:translateY(-8px);
-    border-color:#ff4f8170;
-    box-shadow:0 20px 50px #0008;
+
+    border-color:rgba(255,79,129,0.4);
 }
+
+/* PREVIEW IMAGE */
 
 .preview{
     height:220px;
 
     display:flex;
-    justify-content:center;
+
     align-items:center;
+    justify-content:center;
 
-    font-size:65px;
+    font-size:70px;
 }
 
-.one{
-    background:linear-gradient(135deg,#ff4f81,#7f173d);
+/* DIFFERENT COLORS */
+
+.forever{
+    background:
+    radial-gradient(circle,#ff7da2,#7f173d);
 }
 
-.two{
-    background:linear-gradient(135deg,#312e81,#111827);
+.midnight{
+    background:
+    radial-gradient(circle,#5550b5,#08051a);
 }
 
-.three{
-    background:linear-gradient(135deg,#fb7185,#be185d);
+.rose{
+    background:
+    radial-gradient(circle,#ff9bad,#831843);
 }
 
-.four{
-    background:linear-gradient(135deg,#dc2626,#450a0a);
+.person{
+    background:
+    radial-gradient(circle,#ff5555,#450a0a);
 }
 
-.five{
-    background:linear-gradient(135deg,#f59e0b,#78350f);
+.golden{
+    background:
+    radial-gradient(circle,#ffd76a,#78350f);
 }
 
-.six{
-    background:linear-gradient(135deg,#ec4899,#581c87);
+.story{
+    background:
+    radial-gradient(circle,#ff77cf,#581c87);
 }
 
-.card-content{
-    padding:21px;
+/* CARD CONTENT */
+
+.content{
+    padding:25px;
 }
 
-.card-content h3{
-    font-size:21px;
-    margin-bottom:9px;
+.content h3{
+    font-size:25px;
+    margin-bottom:10px;
 }
 
-.card-content p{
+.content p{
     color:#999;
-    font-size:14px;
-    line-height:1.5;
-    min-height:43px;
+    line-height:1.6;
+    min-height:50px;
 }
 
 .bottom{
+    margin-top:22px;
+
     display:flex;
-    justify-content:space-between;
+
     align-items:center;
-    margin-top:20px;
+    justify-content:space-between;
 }
 
 .price{
+    font-size:21px;
+    font-weight:bold;
     color:#ff5c8a;
-    font-size:22px;
-    font-weight:bold;
 }
 
-.buy{
-    border:none;
+/* PREVIEW BUTTON */
+
+.preview-btn{
     background:#ff4f81;
+
     color:white;
-    padding:11px 18px;
-    border-radius:22px;
+
+    text-decoration:none;
+
+    padding:11px 19px;
+
+    border-radius:25px;
+
     font-weight:bold;
-    cursor:pointer;
+
+    transition:0.2s;
 }
 
-.buy:hover{
-    background:#ff2f68;
+.preview-btn:hover{
+    background:#ff6d98;
+    transform:scale(1.04);
 }
 
 /* ABOUT */
 
 .about{
-    padding:80px 20px;
+    padding:100px 20px;
+
     text-align:center;
-    background:#0d0912;
+
+    background:#0e0913;
 }
 
 .about h2{
-    font-size:38px;
-    margin-bottom:15px;
+    font-size:42px;
+    margin-bottom:20px;
 }
 
 .about p{
-    max-width:600px;
+    max-width:700px;
     margin:auto;
+
     color:#999;
-    line-height:1.7;
+
+    font-size:18px;
+
+    line-height:1.8;
 }
 
 /* FOOTER */
 
 footer{
-    padding:35px 20px;
     text-align:center;
+
+    padding:35px;
+
     color:#666;
-    border-top:1px solid #ffffff12;
+
+    border-top:1px solid rgba(255,255,255,0.06);
 }
 
 /* MOBILE */
 
 @media(max-width:600px){
 
-    .navbar{
-        padding:17px 5%;
+    nav{
+        padding:16px 20px;
     }
 
     .logo{
-        font-size:20px;
+        font-size:22px;
     }
 
-    .navbar a{
-        font-size:13px;
-        margin-left:9px;
+    nav a{
+        margin-left:10px;
+        font-size:14px;
     }
 
-    .templates{
-        padding:60px 5%;
+    .hero{
+        min-height:80vh;
     }
 
     .heading h2{
-        font-size:34px;
+        font-size:36px;
     }
+
+    .templates{
+        padding:70px 20px;
+    }
+
 }
 </style>
 </head>
 
+
 <body>
+
 
 <!-- NAVBAR -->
 
-<div class="navbar">
+<nav>
 
     <div class="logo">
         Love<span>Templates</span> ❤️
@@ -293,14 +374,15 @@ footer{
         <a href="#about">About</a>
     </div>
 
-</div>
+</nav>
+
 
 
 <!-- HERO -->
 
 <section class="hero">
 
-    <div>
+    <div class="hero-content">
 
         <h1>
             Make Your Love
@@ -309,12 +391,16 @@ footer{
         </h1>
 
         <p>
-            Beautiful romantic websites made for proposals,
-            anniversaries, birthdays and the person you love.
+            Beautiful romantic websites made for
+            proposals, anniversaries, birthdays
+            and the person you love. ❤️
         </p>
 
-        <a class="hero-button" href="#templates">
-            Explore Templates ❤️
+        <a
+            href="#templates"
+            class="hero-btn"
+        >
+            Explore Templates 💕
         </a>
 
     </div>
@@ -322,43 +408,48 @@ footer{
 </section>
 
 
-<!-- SIX TEMPLATES -->
 
-<section class="templates" id="templates">
+<!-- TEMPLATES -->
+
+<section
+    class="templates"
+    id="templates"
+>
 
     <div class="heading">
 
         <h2>
-            Choose Your Template 💕
+            Choose Your Template 💖
         </h2>
 
         <p>
-            Pick your favourite design and make it yours.
+            Preview the complete design before buying.
         </p>
 
     </div>
 
 
-    <div class="cards">
+
+    <div class="grid">
 
 
         <!-- 1 -->
 
         <div class="card">
 
-            <div class="preview one">
+            <div class="preview forever">
                 💌
             </div>
 
-            <div class="card-content">
+            <div class="content">
 
                 <h3>
                     Forever Yours
                 </h3>
 
                 <p>
-                    A cute romantic proposal website
-                    for your special person.
+                    A cute romantic website
+                    for proposals and special messages.
                 </p>
 
                 <div class="bottom">
@@ -367,244 +458,35 @@ footer{
                         ₹49
                     </span>
 
-                    <button class="buy"
-                    onclick="buy('Forever Yours')">
-                        Buy Now
-                    </button>
+                    <a
+                        href="forever-yours.html"
+                        class="preview-btn"
+                    >
+                        Preview ❤️
+                    </a>
 
                 </div>
 
             </div>
 
         </div>
+
 
 
         <!-- 2 -->
 
         <div class="card">
 
-            <div class="preview two">
+            <div class="preview midnight">
                 🌌
             </div>
 
-            <div class="card-content">
+            <div class="content">
 
                 <h3>
                     Midnight Love
                 </h3>
 
                 <p>
-                    A dark cinematic romantic
-                    experience with a mysterious vibe.
-                </p>
-
-                <div class="bottom">
-
-                    <span class="price">
-                        ₹79
-                    </span>
-
-                    <button class="buy"
-                    onclick="buy('Midnight Love')">
-                        Buy Now
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- 3 -->
-
-        <div class="card">
-
-            <div class="preview three">
-                🌹
-            </div>
-
-            <div class="card-content">
-
-                <h3>
-                    Rose Garden
-                </h3>
-
-                <p>
-                    A beautiful pink romantic
-                    theme made for heartfelt moments.
-                </p>
-
-                <div class="bottom">
-
-                    <span class="price">
-                        ₹99
-                    </span>
-
-                    <button class="buy"
-                    onclick="buy('Rose Garden')">
-                        Buy Now
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- 4 -->
-
-        <div class="card">
-
-            <div class="preview four">
-                ❤️
-            </div>
-
-            <div class="card-content">
-
-                <h3>
-                    My Person
-                </h3>
-
-                <p>
-                    A passionate design for telling
-                    someone they are your person.
-                </p>
-
-                <div class="bottom">
-
-                    <span class="price">
-                        ₹99
-                    </span>
-
-                    <button class="buy"
-                    onclick="buy('My Person')">
-                        Buy Now
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- 5 -->
-
-        <div class="card">
-
-            <div class="preview five">
-                ✨
-            </div>
-
-            <div class="card-content">
-
-                <h3>
-                    Golden Memories
-                </h3>
-
-                <p>
-                    A warm elegant template
-                    for anniversaries and memories.
-                </p>
-
-                <div class="bottom">
-
-                    <span class="price">
-                        ₹129
-                    </span>
-
-                    <button class="buy"
-                    onclick="buy('Golden Memories')">
-                        Buy Now
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- 6 -->
-
-        <div class="card">
-
-            <div class="preview six">
-                💜
-            </div>
-
-            <div class="card-content">
-
-                <h3>
-                    Our Story
-                </h3>
-
-                <p>
-                    A premium story-style website
-                    to tell your whole journey.
-                </p>
-
-                <div class="bottom">
-
-                    <span class="price">
-                        ₹149
-                    </span>
-
-                    <button class="buy"
-                    onclick="buy('Our Story')">
-                        Buy Now
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section class="about" id="about">
-
-    <h2>
-        Made With Love ❤️
-    </h2>
-
-    <p>
-        LoveTemplates helps you create beautiful
-        romantic websites for the person who means
-        the most to you.
-    </p>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer>
-    © 2026 LoveTemplates ❤️
-</footer>
-
-
-<script>
-
-function buy(template){
-
-    alert(
-        "❤️ " + template +
-        "\n\nPayment system coming soon!"
-    );
-
-}
-
-</script>
-
-</body>
-</html>
+                    A dark cinematic design
+                    for deep and
